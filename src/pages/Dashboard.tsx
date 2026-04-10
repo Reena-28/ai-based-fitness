@@ -43,6 +43,7 @@ const Dashboard = () => {
   const firstName = profile?.full_name?.split(" ")[0] || "there";
   const goal = profile?.fitness_goal || "general_fitness";
   const workouts = goalWorkouts[goal] || goalWorkouts.general_fitness;
+  const [selectedWorkout, setSelectedWorkout] = useState<typeof workouts[0] | null>(null);
 
   // Personalized calorie goal based on profile
   const calorieGoal = profile?.weight_kg
@@ -96,7 +97,9 @@ const Dashboard = () => {
           </div>
           <div className="space-y-3">
             {workouts.map((w, i) => (
-              <WorkoutCard key={i} {...w} />
+              <div key={i} onClick={() => setSelectedWorkout(w)}>
+                <WorkoutCard {...w} />
+              </div>
             ))}
           </div>
         </section>
