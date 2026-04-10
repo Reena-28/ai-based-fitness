@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { Flame, Footprints, Heart, Droplets, Zap } from "lucide-react";
 import StatCard from "@/components/dashboard/StatCard";
 import ActivityRing from "@/components/dashboard/ActivityRing";
 import WorkoutCard from "@/components/dashboard/WorkoutCard";
 import AchievementBadge from "@/components/dashboard/AchievementBadge";
+import WorkoutVideoDialog from "@/components/dashboard/WorkoutVideoDialog";
 import heroImage from "@/assets/hero-fitness.jpg";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -41,6 +43,7 @@ const Dashboard = () => {
   const firstName = profile?.full_name?.split(" ")[0] || "there";
   const goal = profile?.fitness_goal || "general_fitness";
   const workouts = goalWorkouts[goal] || goalWorkouts.general_fitness;
+  const [selectedWorkout, setSelectedWorkout] = useState<typeof workouts[0] | null>(null);
 
   // Personalized calorie goal based on profile
   const calorieGoal = profile?.weight_kg
@@ -94,7 +97,9 @@ const Dashboard = () => {
           </div>
           <div className="space-y-3">
             {workouts.map((w, i) => (
-              <WorkoutCard key={i} {...w} />
+              <div key={i} onClick={() => setSelectedWorkout(w)}>
+                <WorkoutCard {...w} />
+              </div>
             ))}
           </div>
         </section>
@@ -110,6 +115,12 @@ const Dashboard = () => {
           </div>
         </section>
       </div>
+
+      <WorkoutVideoDialog
+        open={!!selectedWorkout}
+        onOpenChange={(open) => !open && setSelectedWorkout(null)}
+        workout={selectedWorkout}
+      />
     </div>
   );
 };
