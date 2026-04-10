@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { Flame, Footprints, Heart, Droplets, Zap } from "lucide-react";
 import StatCard from "@/components/dashboard/StatCard";
 import ActivityRing from "@/components/dashboard/ActivityRing";
 import WorkoutCard from "@/components/dashboard/WorkoutCard";
 import AchievementBadge from "@/components/dashboard/AchievementBadge";
+import WorkoutVideoDialog from "@/components/dashboard/WorkoutVideoDialog";
 import heroImage from "@/assets/hero-fitness.jpg";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search, Filter, Clock, Flame, Dumbbell, Heart, Footprints, Zap } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import WorkoutVideoDialog from "@/components/dashboard/WorkoutVideoDialog";
 
 const categories = [
   { id: "all", label: "All", icon: Zap },
