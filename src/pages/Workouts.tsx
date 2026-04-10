@@ -31,6 +31,7 @@ const diffColors: Record<string, string> = {
 const Workouts = () => {
   const [activeCategory, setActiveCategory] = useState("all");
   const [search, setSearch] = useState("");
+  const [selectedWorkout, setSelectedWorkout] = useState<typeof workouts[0] | null>(null);
 
   const filtered = workouts.filter(
     (w) =>
@@ -79,6 +80,7 @@ const Workouts = () => {
         {filtered.map((w, i) => (
           <div
             key={w.id}
+            onClick={() => setSelectedWorkout(w)}
             className="gradient-card rounded-xl border border-border p-4 hover:border-primary/30 transition-all cursor-pointer animate-slide-up"
             style={{ animationDelay: `${i * 0.05}s` }}
           >
@@ -98,6 +100,12 @@ const Workouts = () => {
           </div>
         ))}
       </div>
+
+      <WorkoutVideoDialog
+        open={!!selectedWorkout}
+        onOpenChange={(open) => !open && setSelectedWorkout(null)}
+        workout={selectedWorkout}
+      />
     </div>
   );
 };
