@@ -115,6 +115,12 @@ const Dashboard = () => {
           </div>
         </section>
       </div>
+
+      <WorkoutVideoDialog
+        open={!!selectedWorkout}
+        onOpenChange={(open) => !open && setSelectedWorkout(null)}
+        workout={selectedWorkout}
+      />
     </div>
   );
 };
